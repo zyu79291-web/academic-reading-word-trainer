@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>学术英语阅读 II 背词练习</title>
+  <style>
+:root {
+  --bg: #f3efe6;
+  --paper: rgba(255, 252, 246, 0.88);
+  --paper-strong: #fffdf8;
+  --ink: #1d2a2f;
+  --muted: #617078;
+  --line: rgba(29, 42, 47, 0.12);
+  --accent: #1f6f5f;
+  --accent-deep: #164f45;
+  --accent-soft: #d8ebe4;
+  --warm: #d7814d;
+  --correct: #1f7a55;
+  --wrong: #b4473f;
+  --shadow: 0 20px 60px rgba(39, 49, 54, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 14px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Avenir Next", "PingFang SC", "Noto Sans SC", sans-serif;
+  background:
+    radial-gradient(circle at top left, rgba(215, 129, 77, 0.22), transparent 26%),
+    radial-gradient(circle at top right, rgba(31, 111, 95, 0.18), transparent 24%),
+    linear-gradient(180deg, #f7f2e8 0%, var(--bg) 100%);
+}
+
+.page-shell {
+  width: min(1120px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 40px 0 56px;
+}
+
+.hero,
+.control-panel,
+.quiz-card,
+.summary-panel,
+.wrong-list-card {
+  backdrop-filter: blur(14px);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  padding: 30px;
+  background: var(--paper);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: clamp(2rem, 4vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.hero-text {
+  max-width: 48ch;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: grid;
+  gap: 14px;
+}
+
+.stat-card,
+.summary-card {
+  padding: 18px 20px;
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.stat-card span,
+.summary-card span,
+.summary-card small {
+  display: block;
+}
+
+.stat-card span,
+.summary-card span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.stat-card strong,
+.summary-card strong {
+  display: block;
+  margin-top: 8px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.workspace {
+  margin-top: 24px;
+  display: grid;
+  gap: 24px;
+}
+
+.control-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 16px;
+  padding: 18px;
+  background: rgba(255, 252, 246, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+}
+
+.panel-block label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+select,
+button {
+  width: 100%;
+  border: none;
+  border-radius: 14px;
+  font: inherit;
+}
+
+select {
+  padding: 14px 16px;
+  color: var(--ink);
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+}
+
+.panel-actions {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+.primary-btn,
+.ghost-btn {
+  padding: 14px 18px;
+}
+
+.primary-btn {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  box-shadow: 0 14px 32px rgba(22, 79, 69, 0.22);
+}
+
+.ghost-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.quiz-card {
+  padding: 28px;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow);
+}
+
+.quiz-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.badge.muted {
+  background: rgba(29, 42, 47, 0.08);
+  color: var(--muted);
+}
+
+.prompt-wrap {
+  margin: 24px 0 22px;
+}
+
+.prompt-label {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+#question-text {
+  margin: 0;
+  font-family: "Iowan Old Style", "Songti SC", "STSong", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.18;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.option-btn {
+  padding: 18px 18px 20px;
+  text-align: left;
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  color: var(--ink);
+  min-height: 92px;
+}
+
+.option-btn .index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: rgba(29, 42, 47, 0.08);
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.option-btn .text {
+  display: block;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.option-btn.correct {
+  background: rgba(31, 122, 85, 0.1);
+  border-color: rgba(31, 122, 85, 0.35);
+}
+
+.option-btn.wrong {
+  background: rgba(180, 71, 63, 0.1);
+  border-color: rgba(180, 71, 63, 0.35);
+}
+
+.option-btn:disabled {
+  cursor: default;
+  transform: none;
+}
+
+.feedback-row {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.feedback-text,
+.answer-hint {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.feedback-text {
+  font-weight: 600;
+}
+
+.feedback-text.correct {
+  color: var(--correct);
+}
+
+.feedback-text.wrong {
+  color: var(--wrong);
+}
+
+.answer-hint {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.summary-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.summary-card small {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.wrong-list-card {
+  padding: 24px;
+  background: var(--paper);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow);
+}
+
+.wrong-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.wrong-list-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.wrong-list {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.wrong-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--paper-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+
+.wrong-item-index {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(180, 71, 63, 0.1);
+  color: var(--wrong);
+  font-weight: 700;
+}
+
+.wrong-item-main strong,
+.wrong-item-main span {
+  display: block;
+}
+
+.wrong-item-main strong {
+  font-size: 1rem;
+}
+
+.wrong-item-main span {
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.wrong-item-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.empty-state {
+  padding: 18px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  background: rgba(255, 253, 248, 0.7);
+}
+
+@media (max-width: 900px) {
+  .hero,
+  .control-panel,
+  .summary-panel,
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-actions {
+    flex-direction: column;
+  }
+
+  .wrong-list-header,
+  .wrong-item {
+    grid-template-columns: 1fr;
+  }
+
+  .wrong-item-meta {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    width: min(100vw - 20px, 1120px);
+    padding: 20px 0 32px;
+  }
+
+  .hero,
+  .quiz-card {
+    padding: 20px;
+  }
+
+  .control-panel {
+    padding: 14px;
+  }
+
+  #question-text {
+    font-size: 1.75rem;
+  }
+
+  .option-btn {
+    min-height: 80px;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Academic Reading II</p>
+        <h1>看中文选英文，看英文选中文</h1>
+        <p class="hero-text">
+          把你的期末词单和课堂词组都放进来了。每次四选一，不用拼写，直接刷题。
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span>题库总数</span>
+          <strong id="total-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>已答题数</span>
+          <strong id="answered-count">0</strong>
+        </div>
+        <div class="stat-card">
+          <span>正确率</span>
+          <strong id="accuracy-rate">0%</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="control-panel">
+        <div class="panel-block">
+          <label for="direction-select">练习方向</label>
+          <select id="direction-select">
+            <option value="cn-to-en">看中文选英文</option>
+            <option value="en-to-cn">看英文选中文</option>
+          </select>
+        </div>
+
+        <div class="panel-block">
+          <label for="pool-select">练习范围</label>
+          <select id="pool-select">
+            <option value="all">全部</option>
+            <option value="word">单词</option>
+            <option value="phrase">词组</option>
+            <option value="wrong">只练错题</option>
+          </select>
+        </div>
+
+        <div class="panel-block">
+          <label for="order-select">出题方式</label>
+          <select id="order-select">
+            <option value="random">随机抽题</option>
+            <option value="weak-first">优先错题</option>
+          </select>
+        </div>
+
+        <div class="panel-actions">
+          <button id="next-btn" class="primary-btn">下一题</button>
+          <button id="reset-btn" class="ghost-btn">清空记录</button>
+        </div>
+      </section>
+
+      <section class="quiz-card">
+        <div class="quiz-meta">
+          <span id="badge-type" class="badge">单词</span>
+          <span id="badge-direction" class="badge muted">中文 → 英文</span>
+        </div>
+
+        <div class="prompt-wrap">
+          <p class="prompt-label">题目</p>
+          <h2 id="question-text">加载中...</h2>
+        </div>
+
+        <div id="options-grid" class="options-grid"></div>
+
+        <div class="feedback-row">
+          <p id="feedback-text" class="feedback-text">选一个答案开始练习。</p>
+          <p id="answer-hint" class="answer-hint"></p>
+        </div>
+      </section>
+
+      <section class="summary-panel">
+        <div class="summary-card">
+          <span>当前范围</span>
+          <strong id="active-pool-count">0</strong>
+          <small>可练习条目</small>
+        </div>
+        <div class="summary-card">
+          <span>当前连续答对</span>
+          <strong id="streak-count">0</strong>
+          <small>保持手感</small>
+        </div>
+        <div class="summary-card">
+          <span>累计答错</span>
+          <strong id="wrong-count">0</strong>
+          <small>错题会被重点抽到</small>
+        </div>
+      </section>
+
+      <section class="wrong-list-card">
+        <div class="wrong-list-header">
+          <div>
+            <p class="prompt-label">错题本</p>
+            <h3>最近答错的词会留在这里</h3>
+          </div>
+          <span id="wrong-unique-count" class="badge muted">0 条错题</span>
+        </div>
+        <div id="wrong-list" class="wrong-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+const STORAGE_KEY = "academic-reading-word-trainer-progress";
+
+const DATA = [
+  { type: "word", english: "alter", chinese: "改变" },
+  { type: "word", english: "resemble", chinese: "相像" },
+  { type: "word", english: "irrigation", chinese: "灌溉" },
+  { type: "word", english: "reservoir", chinese: "水库，蓄水池" },
+  { type: "word", english: "descend", chinese: "下降" },
+  { type: "word", english: "scent", chinese: "香味" },
+  { type: "word", english: "ailment", chinese: "小病" },
+  { type: "word", english: "autonomy", chinese: "自主，自治" },
+  { type: "word", english: "halt", chinese: "使停止" },
+  { type: "word", english: "diminish", chinese: "减少" },
+  { type: "word", english: "vulnerable", chinese: "脆弱的，易受攻击的" },
+  { type: "word", english: "interact", chinese: "交谈，相互影响" },
+  { type: "word", english: "hypothesis", chinese: "假说，假设，前提" },
+  { type: "word", english: "prompt", chinese: "促使" },
+  { type: "word", english: "mimic", chinese: "模仿" },
+  { type: "word", english: "evaporation", chinese: "蒸发" },
+  { type: "word", english: "exceed", chinese: "超过" },
+  { type: "word", english: "sediment", chinese: "沉积物" },
+  { type: "word", english: "archaeological", chinese: "考古学的" },
+  { type: "word", english: "eradicate", chinese: "根除，消灭" },
+  { type: "word", english: "vaccination", chinese: "接种疫苗" },
+  { type: "word", english: "prevalent", chinese: "流行的" },
+  { type: "word", english: "infection", chinese: "感染" },
+  { type: "word", english: "malaria", chinese: "疟疾" },
+  { type: "word", english: "epidemic", chinese: "流行病" },
+  { type: "word", english: "discrepancy", chinese: "差异，不一致" },
+  { type: "word", english: "collapse", chinese: "倒塌；崩溃" },
+  { type: "word", english: "lead", chinese: "铅" },
+  { type: "word", english: "reveal", chinese: "揭示，透露" },
+  { type: "word", english: "remains", chinese: "遗骸，剩余物" },
+  { type: "word", english: "livestock", chinese: "牲畜" },
+  { type: "word", english: "provision", chinese: "供给，规定；条款" },
+  { type: "word", english: "preservation", chinese: "保护，保存，保留" },
+  { type: "word", english: "confinement", chinese: "监禁，关押" },
+  { type: "word", english: "trace", chinese: "痕迹；踪迹" },
+  { type: "word", english: "rotate", chinese: "旋转" },
+  { type: "word", english: "assemble", chinese: "组装" },
+  { type: "word", english: "canal", chinese: "水道，运河" },
+  { type: "word", english: "seal", chinese: "密封" },
+  { type: "word", english: "aqueduct", chinese: "沟渠，水渠" },
+  { type: "word", english: "captivity", chinese: "圈养" },
+  { type: "word", english: "foresee", chinese: "预见" },
+  { type: "word", english: "legislation", chinese: "法规" },
+  { type: "word", english: "replicate", chinese: "复制" },
+  { type: "word", english: "strip", chinese: "剥去" },
+  { type: "word", english: "mechanical", chinese: "机械的" },
+  { type: "word", english: "substitute", chinese: "替代品／替代" },
+  { type: "word", english: "antique", chinese: "古董" },
+  { type: "word", english: "tend", chinese: "照料，照管；倾向" },
+  { type: "word", english: "settlement", chinese: "定居点；殖民；开拓；解决" },
+  { type: "word", english: "shatter", chinese: "（使）破碎，碎裂" },
+  { type: "word", english: "manuscript", chinese: "手稿，原稿" },
+  { type: "word", english: "odd", chinese: "奇怪的，反常的" },
+  { type: "word", english: "insight", chinese: "了解；洞察力" },
+  { type: "word", english: "restore", chinese: "恢复" },
+  { type: "word", english: "scholarly", chinese: "学术的" },
+  { type: "word", english: "mitigate", chinese: "减轻，缓和" },
+  { type: "word", english: "collaborate", chinese: "合作" },
+  { type: "word", english: "subsidy", chinese: "补贴" },
+  { type: "word", english: "compensate", chinese: "补偿，赔偿" },
+  { type: "word", english: "variation", chinese: "变化；变种" },
+  { type: "word", english: "stakeholder", chinese: "利益相关者" },
+  { type: "word", english: "state", chinese: "政府；状态；州；陈述" },
+  { type: "word", english: "transformation", chinese: "转变" },
+  { type: "word", english: "introverted", chinese: "内向的" },
+  { type: "word", english: "inherently", chinese: "内在地，固有地" },
+  { type: "word", english: "spontaneous", chinese: "自发的，无意识的" },
+  { type: "word", english: "obligation", chinese: "义务，责任" },
+  { type: "word", english: "rational", chinese: "合理的，理性的" },
+  { type: "word", english: "compatible", chinese: "兼容的" },
+  { type: "word", english: "ethical", chinese: "伦理的" },
+  { type: "word", english: "microorganism", chinese: "微生物" },
+  { type: "word", english: "mineral", chinese: "矿物，矿物质" },
+  { type: "word", english: "antibiotics", chinese: "抗生素" },
+  { type: "word", english: "property", chinese: "特性；房产；财产" },
+  { type: "word", english: "degradation", chinese: "退化，恶化" },
+  { type: "word", english: "decay", chinese: "腐烂" },
+  { type: "word", english: "manifest", chinese: "显示，表明" },
+  { type: "word", english: "reinforce", chinese: "增强，加强" },
+  { type: "word", english: "primitive", chinese: "原始的" },
+  { type: "word", english: "anonymous", chinese: "匿名的" },
+  { type: "word", english: "assess", chinese: "评估，评定" },
+  { type: "word", english: "automobile", chinese: "汽车" },
+  { type: "word", english: "inherit", chinese: "继承" },
+  { type: "word", english: "prototype", chinese: "原型；雏形" },
+  { type: "word", english: "enhancement", chinese: "增加，增强" },
+  { type: "word", english: "swift", chinese: "迅速的" },
+  { type: "word", english: "plague", chinese: "困扰，折磨" },
+  { type: "word", english: "frosty", chinese: "严寒的；霜冻的" },
+  { type: "word", english: "straightforward", chinese: "简单的，易懂的" },
+  { type: "word", english: "evolution", chinese: "进化，演变" },
+  { type: "word", english: "exemplify", chinese: "例证，举例证明" },
+  { type: "word", english: "controversy", chinese: "争议" },
+  { type: "word", english: "trait", chinese: "特征" },
+  { type: "word", english: "reluctant", chinese: "勉强的，不情愿的" },
+  { type: "word", english: "temporary", chinese: "暂时的" },
+  { type: "word", english: "exceptional", chinese: "异常的；特别的" },
+  { type: "word", english: "reverse", chinese: "颠倒；彻底转变" },
+  { type: "word", english: "assertion", chinese: "主张" },
+  { type: "word", english: "fold", chinese: "倒闭" },
+  { type: "phrase", english: "temporary settlement", chinese: "暂时的居住地" },
+  { type: "phrase", english: "compensate for a loss", chinese: "弥补损失" },
+  { type: "phrase", english: "reveal the truth", chinese: "揭露真相" },
+  { type: "phrase", english: "biological evolution", chinese: "生物进化" },
+  { type: "phrase", english: "soil degradation", chinese: "土壤退化" },
+  { type: "phrase", english: "alter the schedule", chinese: "更改日程" },
+  { type: "phrase", english: "anonymous vote", chinese: "匿名投票" },
+  { type: "phrase", english: "observe microorganisms", chinese: "观察微生物" },
+  { type: "phrase", english: "marine sediment", chinese: "海洋沉积物" },
+  { type: "phrase", english: "reverse the order", chinese: "颠倒顺序" },
+  { type: "phrase", english: "reluctant to help", chinese: "不愿意帮忙" },
+  { type: "phrase", english: "government subsidy", chinese: "政府补贴" },
+  { type: "phrase", english: "vulnerable ecosystem", chinese: "脆弱的生态系统" },
+  { type: "phrase", english: "temporary staff", chinese: "临时员工" },
+  { type: "phrase", english: "substitute for fossil fuel", chinese: "化石燃料替代品；替代化石燃料" },
+  { type: "phrase", english: "reason for the discrepancy", chinese: "差异的原因" },
+  { type: "phrase", english: "raise livestock", chinese: "饲养牲畜" },
+  { type: "phrase", english: "archaeological discoveries", chinese: "考古发现" },
+  { type: "phrase", english: "mitigate the risk", chinese: "减轻风险" },
+  { type: "phrase", english: "virus infection", chinese: "病毒感染" },
+  { type: "phrase", english: "mechanical device", chinese: "机械设备" },
+  { type: "phrase", english: "anonymous essay", chinese: "匿名文章" },
+  { type: "phrase", english: "collaborate with the company", chinese: "与公司合作" },
+  { type: "phrase", english: "maintain autonomy", chinese: "保持自主" },
+  { type: "phrase", english: "eradicate disease", chinese: "根除疾病" },
+  { type: "phrase", english: "automobile industry", chinese: "汽车行业" },
+  { type: "phrase", english: "archaeological findings", chinese: "考古发现" },
+  { type: "phrase", english: "prevalent views", chinese: "普遍观点" },
+  { type: "phrase", english: "evolution of species", chinese: "物种进化" },
+  { type: "phrase", english: "state subsidy", chinese: "国家补贴" }
+];
+
+const els = {
+  totalCount: document.querySelector("#total-count"),
+  answeredCount: document.querySelector("#answered-count"),
+  accuracyRate: document.querySelector("#accuracy-rate"),
+  activePoolCount: document.querySelector("#active-pool-count"),
+  streakCount: document.querySelector("#streak-count"),
+  wrongCount: document.querySelector("#wrong-count"),
+  questionText: document.querySelector("#question-text"),
+  optionsGrid: document.querySelector("#options-grid"),
+  feedbackText: document.querySelector("#feedback-text"),
+  answerHint: document.querySelector("#answer-hint"),
+  badgeType: document.querySelector("#badge-type"),
+  badgeDirection: document.querySelector("#badge-direction"),
+  directionSelect: document.querySelector("#direction-select"),
+  poolSelect: document.querySelector("#pool-select"),
+  orderSelect: document.querySelector("#order-select"),
+  nextBtn: document.querySelector("#next-btn"),
+  resetBtn: document.querySelector("#reset-btn"),
+  wrongList: document.querySelector("#wrong-list"),
+  wrongUniqueCount: document.querySelector("#wrong-unique-count")
+};
+
+const progress = loadProgress();
+const state = {
+  currentQuestion: null,
+  locked: false,
+  streak: 0,
+  autoNextTimer: null
+};
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (saved && saved.stats) {
+      return saved;
+    }
+  } catch (error) {
+    console.error("Failed to load progress:", error);
+  }
+
+  return {
+    stats: {},
+    totalAnswered: 0,
+    totalCorrect: 0,
+    totalWrong: 0,
+    wrongBook: []
+  };
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function shuffle(array) {
+  const cloned = [...array];
+  for (let i = cloned.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+  }
+  return cloned;
+}
+
+function getPool() {
+  const poolType = els.poolSelect.value;
+  if (poolType === "all") {
+    return DATA;
+  }
+  if (poolType === "wrong") {
+    const wrongKeys = new Set(progress.wrongBook);
+    return DATA.filter((item) => wrongKeys.has(getItemKey(item)));
+  }
+  return DATA.filter((item) => item.type === poolType);
+}
+
+function getPromptText(item) {
+  return els.directionSelect.value === "cn-to-en" ? item.chinese : item.english;
+}
+
+function getOptionText(item) {
+  return els.directionSelect.value === "cn-to-en" ? item.english : item.chinese;
+}
+
+function getItemKey(item) {
+  return `${item.type}::${item.english}::${item.chinese}`;
+}
+
+function getItemStats(item) {
+  return progress.stats[getItemKey(item)] || { right: 0, wrong: 0 };
+}
+
+function clearAutoNext() {
+  if (state.autoNextTimer) {
+    window.clearTimeout(state.autoNextTimer);
+    state.autoNextTimer = null;
+  }
+}
+
+function syncWrongBook(item, isCorrect) {
+  const key = getItemKey(item);
+  const existing = new Set(progress.wrongBook || []);
+  if (isCorrect) {
+    const stats = progress.stats[key];
+    if (stats && stats.right >= stats.wrong) {
+      existing.delete(key);
+    }
+  } else {
+    existing.add(key);
+  }
+  progress.wrongBook = [...existing];
+}
+
+function weightedSort(items) {
+  return [...items].sort((a, b) => {
+    const aStats = getItemStats(a);
+    const bStats = getItemStats(b);
+    const aScore = aStats.wrong * 3 - aStats.right;
+    const bScore = bStats.wrong * 3 - bStats.right;
+    if (aScore === bScore) {
+      return Math.random() - 0.5;
+    }
+    return bScore - aScore;
+  });
+}
+
+function getQuestionPool() {
+  const items = getPool();
+  if (els.orderSelect.value === "weak-first") {
+    return weightedSort(items);
+  }
+  return shuffle(items);
+}
+
+function createQuestion() {
+  const pool = getPool();
+  if (pool.length < 4) {
+    return null;
+  }
+
+  const ordered = getQuestionPool();
+  const answer = ordered[0];
+  const distractors = shuffle(
+    pool.filter((item) => getItemKey(item) !== getItemKey(answer))
+  ).slice(0, 3);
+
+  return {
+    answer,
+    options: shuffle([answer, ...distractors])
+  };
+}
+
+function updateOverview() {
+  const activePool = getPool();
+  const answered = progress.totalAnswered;
+  const accuracy = answered ? Math.round((progress.totalCorrect / answered) * 100) : 0;
+
+  els.totalCount.textContent = DATA.length;
+  els.answeredCount.textContent = answered;
+  els.accuracyRate.textContent = `${accuracy}%`;
+  els.activePoolCount.textContent = activePool.length;
+  els.streakCount.textContent = state.streak;
+  els.wrongCount.textContent = progress.totalWrong;
+}
+
+function renderQuestion() {
+  clearAutoNext();
+  const question = createQuestion();
+  state.currentQuestion = question;
+  state.locked = false;
+  els.feedbackText.textContent = "选一个答案开始练习。也可以直接按键盘 1-4。";
+  els.feedbackText.className = "feedback-text";
+  els.answerHint.textContent = "";
+  els.nextBtn.textContent = "下一题";
+
+  if (!question) {
+    els.questionText.textContent = els.poolSelect.value === "wrong"
+      ? "现在还没有足够多的错题可练。"
+      : "当前题库不足 4 条，没法组成选择题。";
+    els.optionsGrid.innerHTML = "";
+    updateOverview();
+    return;
+  }
+
+  const item = question.answer;
+  els.badgeType.textContent = item.type === "word" ? "单词" : "词组";
+  els.badgeDirection.textContent =
+    els.directionSelect.value === "cn-to-en" ? "中文 → 英文" : "英文 → 中文";
+  els.questionText.textContent = getPromptText(item);
+
+  els.optionsGrid.innerHTML = "";
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "option-btn";
+    button.type = "button";
+    button.dataset.correct = String(getItemKey(option) === getItemKey(item));
+    button.innerHTML = `
+      <span class="index">${index + 1}</span>
+      <span class="text">${getOptionText(option)}</span>
+    `;
+    button.addEventListener("click", () => handleAnswer(button, option));
+    els.optionsGrid.appendChild(button);
+  });
+
+  updateOverview();
+}
+
+function recordAnswer(item, isCorrect) {
+  const key = getItemKey(item);
+  const previous = progress.stats[key] || { right: 0, wrong: 0 };
+  progress.stats[key] = {
+    right: previous.right + (isCorrect ? 1 : 0),
+    wrong: previous.wrong + (isCorrect ? 0 : 1)
+  };
+  progress.totalAnswered += 1;
+  progress.totalCorrect += isCorrect ? 1 : 0;
+  progress.totalWrong += isCorrect ? 0 : 1;
+  state.streak = isCorrect ? state.streak + 1 : 0;
+  syncWrongBook(item, isCorrect);
+  saveProgress();
+}
+
+function renderWrongBook() {
+  const wrongItems = (progress.wrongBook || [])
+    .map((key) => DATA.find((item) => getItemKey(item) === key))
+    .filter(Boolean)
+    .sort((a, b) => {
+      const aStats = getItemStats(a);
+      const bStats = getItemStats(b);
+      return bStats.wrong - aStats.wrong;
+    });
+
+  els.wrongUniqueCount.textContent = `${wrongItems.length} 条错题`;
+
+  if (!wrongItems.length) {
+    els.wrongList.innerHTML = '<div class="empty-state">目前还没有错题，继续刷下去就行。</div>';
+    return;
+  }
+
+  els.wrongList.innerHTML = wrongItems
+    .map((item, index) => {
+      const stats = getItemStats(item);
+      return `
+        <div class="wrong-item">
+          <span class="wrong-item-index">${index + 1}</span>
+          <div class="wrong-item-main">
+            <strong>${item.english}</strong>
+            <span>${item.chinese}</span>
+          </div>
+          <div class="wrong-item-meta">答错 ${stats.wrong} 次，答对 ${stats.right} 次</div>
+        </div>
+      `;
+    })
+    .join("");
+}
+
+function handleAnswer(button, option) {
+  if (state.locked || !state.currentQuestion) {
+    return;
+  }
+
+  state.locked = true;
+  const answer = state.currentQuestion.answer;
+  const isCorrect = getItemKey(option) === getItemKey(answer);
+  recordAnswer(answer, isCorrect);
+
+  const buttons = [...els.optionsGrid.querySelectorAll(".option-btn")];
+  buttons.forEach((itemButton) => {
+    itemButton.disabled = true;
+    if (itemButton.dataset.correct === "true") {
+      itemButton.classList.add("correct");
+    }
+  });
+
+  if (isCorrect) {
+    button.classList.add("correct");
+    els.feedbackText.textContent = "答对了，0.6 秒后自动下一题。";
+    els.feedbackText.className = "feedback-text correct";
+    state.autoNextTimer = window.setTimeout(() => {
+      renderQuestion();
+    }, 600);
+  } else {
+    button.classList.add("wrong");
+    els.feedbackText.textContent = "这题答错了，已加入错题本。看完答案后再点下一题。";
+    els.feedbackText.className = "feedback-text wrong";
+    els.nextBtn.textContent = "看完了，下一题";
+  }
+
+  els.answerHint.textContent = `对应：${answer.english} = ${answer.chinese}`;
+  updateOverview();
+  renderWrongBook();
+}
+
+function resetProgress() {
+  clearAutoNext();
+  progress.stats = {};
+  progress.totalAnswered = 0;
+  progress.totalCorrect = 0;
+  progress.totalWrong = 0;
+  progress.wrongBook = [];
+  state.streak = 0;
+  saveProgress();
+  renderQuestion();
+  renderWrongBook();
+}
+
+function handleHotkey(event) {
+  if (event.key === "Enter" && state.locked) {
+    renderQuestion();
+    return;
+  }
+
+  if (!["1", "2", "3", "4"].includes(event.key) || state.locked) {
+    return;
+  }
+
+  const buttons = [...els.optionsGrid.querySelectorAll(".option-btn")];
+  const target = buttons[Number(event.key) - 1];
+  if (target) {
+    target.click();
+  }
+}
+
+els.nextBtn.addEventListener("click", renderQuestion);
+els.resetBtn.addEventListener("click", resetProgress);
+els.directionSelect.addEventListener("change", renderQuestion);
+els.poolSelect.addEventListener("change", renderQuestion);
+els.orderSelect.addEventListener("change", renderQuestion);
+window.addEventListener("keydown", handleHotkey);
+
+renderQuestion();
+renderWrongBook();
+
+</script>
+</body>
+</html>
